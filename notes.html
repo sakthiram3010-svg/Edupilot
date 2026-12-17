@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPilot - Smart Notes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #D6AE52;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #D6AE52;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #D6AE52;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .note-box {
+            background: #202020;
+            padding: 25px;
+            border: 1px solid #383838;
+            border-radius: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #101010;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background: #D6AE52;
+            color: #101010;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #F0CC75;
+        }
+
+        .saved-section {
+            margin-top: 40px;
+        }
+
+        .saved-section h2 {
+            color: #D6AE52;
+            margin-bottom: 20px;
+        }
+
+        .note {
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .note h3 {
+            color: #D6AE52;
+            margin-bottom: 10px;
+        }
+
+        .note p {
+            color: #ccc;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-btn {
+            background: #b84242;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .delete-btn:hover {
+            background: #d65353;
+        }
+
+        #emptyMessage {
+            color: #999;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">EduPilot.</div>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <h1>📚 Smart Notes</h1>
+
+        <p class="description">
+            Write, save and organize your study notes.
+        </p>
+
+        <div class="note-box">
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Enter note title or subject">
+
+            <textarea
+                id="noteContent"
+                placeholder="Write your study notes here..."></textarea>
+
+            <button onclick="saveNote()">Save Note</button>
+
+        </div>
+
+        <section class="saved-section">
+
+            <h2>Your Saved Notes</h2>
+
+            <div id="notesList"></div>
+
+            <p id="emptyMessage">No notes saved yet. Create your first note!</p>
+
+        </section>
+
+    </main>
+
+    <script>
+        let notes = JSON.parse(localStorage.getItem("edupilotNotes")) || [];
+
+        function displayNotes() {
+            const notesList = document.getElementById("notesList");
+            const emptyMessage = document.getElementById("emptyMessage");
+
+            notesList.innerHTML = "";
+
+            emptyMessage.style.display =
+                notes.length === 0 ? "block" : "none";
+
+            notes.forEach(function(note, index) {
+                const noteBox = document.createElement("div");
+                noteBox.className = "note";
+
+                const title = document.createElement("h3");
+                title.textContent = note.title;
+
+                const content = document.createElement("p");
+                content.textContent = note.content;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete Note";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+                    deleteNote(index);
+                };
+
+                noteBox.appendChild(title);
+                noteBox.appendChild(content);
+                noteBox.appendChild(deleteButton);
+
+                notesList.appendChild(noteBox);
+            });
+        }
+
+        function saveNote() {
+            const title = document.getElementById("noteTitle").value.trim();
+            const content = document.getElementById("noteContent").value.trim();
+
+            if (title === "" || content === "") {
+                alert("Please enter both a title and note content.");
+                return;
+            }
+
+            notes.push({
+                title: title,
+                content: content
+            });
+
+            localStorage.setItem(
+                "edupilotNotes",
+                JSON.stringify(notes)
+            );
+
+            document.getElementById("noteTitle").value = "";
+            document.getElementById("noteContent").value = "";
+
+            displayNotes();
+
+            alert("Your note has been saved!");
+        }
+
+        function deleteNote(index) {
+            if (confirm("Are you sure you want to delete this note?")) {
+                notes.splice(index, 1);
+
+                localStorage.setItem(
+                    "edupilotNotes",
+                    JSON.stringify(notes)
+                );
+
+                displayNotes();
+            }
+        }
+
+        displayNotes();
+    </script>
+
+</body>
+</html>

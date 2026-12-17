@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPilot - AI Study Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+    padding: 25px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: #D6AE52;
+}
+
+a {
+    color: #D6AE52;
+    text-decoration: none;
+}
+
+.chat-box {
+    background: #1d1d1d;
+    border: 1px solid #D6AE52;
+    border-radius: 12px;
+    padding: 20px;
+    height: 430px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #333;
+    color: white;
+}
+
+.user {
+    background: #D6AE52;
+    color: black;
+    margin-left: 15%;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background: #252525;
+    color: white;
+    min-width: 0;
+}
+
+button {
+    background: #D6AE52;
+    color: black;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #f0c96d;
+}
+
+.note {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .input-area {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>EduPilot</h1>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<h2>AI Study Assistant</h2>
+
+<p style="color:#aaa; margin:12px 0 20px;">
+    Ask questions and practise your learning.
+</p>
+
+<div class="chat-box" id="chatBox">
+    <div class="message bot">
+        Hello! Welcome to EduPilot.
+
+        I am your Study Assistant.
+
+        Ask me a question about your studies!
+    </div>
+</div>
+
+<div class="input-area">
+
+    <input
+        type="text"
+        id="userInput"
+        placeholder="Type your study question..."
+        onkeydown="if(event.key === 'Enter') sendMessage()"
+    >
+
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+
+<p class="note">
+    This is a basic demo assistant. Real AI answers will be connected later.
+</p>
+
+</div>
+
+<script>
+
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let question = input.value.trim();
+
+    if (question === "") {
+        return;
+    }
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    setTimeout(function() {
+        addMessage(
+            "Thank you for your question! This chat interface is working. Real AI responses will be enabled when we connect an AI service.",
+            "bot"
+        );
+    }, 500);
+}
+
+function addMessage(text, sender) {
+
+    let chatBox = document.getElementById("chatBox");
+
+    let message = document.createElement("div");
+
+    message.className = "message " + sender;
+
+    message.textContent = text;
+
+    chatBox.appendChild(message);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>

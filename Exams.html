@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPilot - Exam Preparation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #D6AE52;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #D6AE52;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #D6AE52;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .form-box, .subject-card {
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #101010;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #D6AE52;
+            color: #101010;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #F0CC75;
+        }
+
+        .subject-card h3 {
+            color: #D6AE52;
+            margin-bottom: 12px;
+        }
+
+        .exam-date {
+            color: #aaa;
+            margin-bottom: 18px;
+        }
+
+        .topic {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+            color: #ddd;
+        }
+
+        .topic input {
+            width: auto;
+            margin: 0;
+            accent-color: #D6AE52;
+        }
+
+        .topic span {
+            overflow-wrap: anywhere;
+        }
+
+        .progress {
+            background: #444;
+            height: 9px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #D6AE52;
+            height: 100%;
+            width: 0%;
+        }
+
+        .delete-btn {
+            background: #b84242;
+            color: white;
+            margin-top: 15px;
+        }
+
+        #emptyMessage {
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">EduPilot.</div>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <h1>📝 Exam Preparation</h1>
+
+        <p class="description">
+            Organize your subjects, exam dates and study topics.
+        </p>
+
+        <div class="form-box">
+
+            <h2>Add a Subject</h2>
+
+            <input
+                type="text"
+                id="subjectName"
+                placeholder="Enter subject name">
+
+            <input
+                type="date"
+                id="examDate">
+
+            <input
+                type="text"
+                id="topicName"
+                placeholder="Enter your first study topic">
+
+            <button onclick="addSubject()">Add Subject</button>
+
+        </div>
+
+        <h2>Your Exam Subjects</h2>
+
+        <div id="subjectList"></div>
+
+        <p id="emptyMessage">
+            No subjects added yet. Add your first subject above!
+        </p>
+
+    </main>
+
+    <script>
+        let subjects = JSON.parse(
+            localStorage.getItem("edupilotExams")
+        ) || [];
+
+        function saveData() {
+            localStorage.setItem(
+                "edupilotExams",
+                JSON.stringify(subjects)
+            );
+        }
+
+        function addSubject() {
+            const name = document.getElementById("subjectName").value.trim();
+            const date = document.getElementById("examDate").value;
+            const topic = document.getElementById("topicName").value.trim();
+
+            if (name === "" || date === "" || topic === "") {
+                alert("Please enter the subject, exam date and topic.");
+                return;
+            }
+
+            subjects.push({
+                name: name,
+                date: date,
+                topics: [
+                    { name: topic, completed: false }
+                ]
+            });
+
+            saveData();
+
+            document.getElementById("subjectName").value = "";
+            document.getElementById("examDate").value = "";
+            document.getElementById("topicName").value = "";
+
+            displaySubjects();
+        }
+
+        function displaySubjects() {
+            const list = document.getElementById("subjectList");
+            const empty = document.getElementById("emptyMessage");
+
+            list.innerHTML = "";
+
+            empty.style.display =
+                subjects.length === 0 ? "block" : "none";
+
+            subjects.forEach(function(subject, index) {
+                const card = document.createElement("div");
+                card.className = "subject-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = subject.name;
+
+                const date = document.createElement("p");
+                date.className = "exam-date";
+                date.textContent = "Exam Date: " + subject.date;
+
+                const completed = subject.topics.filter(
+                    topic => topic.completed
+                ).length;
+
+                const total = subject.topics.length;
+                const percentage = Math.round((completed / total) * 100);
+
+                const progressText = document.createElement("p");
+                progressText.textContent =
+                    "Study Progress: " + percentage + "%";
+
+                const progress = document.createElement("div");
+                progress.className = "progress";
+
+                const bar = document.createElement("div");
+                bar.className = "progress-bar";
+                bar.style.width = percentage + "%";
+
+                progress.appendChild(bar);
+
+                card.appendChild(heading);
+                card.appendChild(date);
+                card.appendChild(progressText);
+                card.appendChild(progress);
+
+                subject.topics.forEach(function(topic, topicIndex) {
+                    const label = document.createElement("label");
+                    label.className = "topic";
+
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = topic.completed;
+
+                    checkbox.onchange = function() {
+                        subjects[index].topics[topicIndex].completed =
+                            checkbox.checked;
+
+                        saveData();
+                        displaySubjects();
+                    };
+
+                    const topicText = document.createElement("span");
+                    topicText.textContent = topic.name;
+
+                    label.appendChild(checkbox);
+                    label.appendChild(topicText);
+                    card.appendChild(label);
+                });
+
+                const addTopic = document.createElement("input");
+                addTopic.placeholder = "Add another study topic";
+
+                const addButton = document.createElement("button");
+                addButton.textContent = "Add Topic";
+
+                addButton.onclick = function() {
+                    const value = addTopic.value.trim();
+
+                    if (value === "") {
+                        alert("Please enter a topic.");
+                        return;
+                    }
+
+                    subjects[index].topics.push({
+                        name: value,
+                        completed: false
+                    });
+
+                    saveData();
+                    displaySubjects();
+                };
+
+                card.appendChild(addTopic);
+                card.appendChild(addButton);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete Subject";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+                    if (confirm("Delete this subject and its topics?")) {
+                        subjects.splice(index, 1);
+                        saveData();
+                        displaySubjects();
+                    }
+                };
+
+                card.appendChild(deleteButton);
+                list.appendChild(card);
+            });
+        }
+
+        displaySubjects();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPilot - Career Guidance</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    color: #D6AE52;
+}
+
+a {
+    color: #D6AE52;
+    text-decoration: none;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #D6AE52;
+}
+
+.intro p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    color: #D6AE52;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1d1d1d;
+    border: 1px solid #D6AE52;
+    padding: 22px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #D6AE52;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card ul {
+    padding-left: 20px;
+    margin-top: 12px;
+    color: #ccc;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+button {
+    background: #D6AE52;
+    color: black;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #f0c96d;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    background: #292929;
+    color: white;
+    border: 1px solid #D6AE52;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+.result {
+    background: #1d1d1d;
+    border: 1px solid #D6AE52;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    display: none;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>EduPilot</h1>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="intro">
+    <h2>Career Guidance</h2>
+    <p>
+        Discover your interests, explore career opportunities,
+        and build a successful future with EduPilot.
+    </p>
+</div>
+
+<h2 class="section-title">Explore Career Opportunities</h2>
+
+<div class="career-grid">
+
+    <div class="card">
+        <h3>Software Developer</h3>
+        <p>Build websites, applications and software systems.</p>
+        <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>Data Structures</li>
+            <li>Problem Solving</li>
+        </ul>
+        <button onclick="showCareer('software')">Explore Career</button>
+    </div>
+
+    <div class="card">
+        <h3>Data Scientist</h3>
+        <p>Analyze data and discover useful information.</p>
+        <ul>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Statistics</li>
+            <li>Machine Learning</li>
+        </ul>
+        <button onclick="showCareer('data')">Explore Career</button>
+    </div>
+
+    <div class="card">
+        <h3>Cybersecurity Analyst</h3>
+        <p>Help protect computer systems and networks.</p>
+        <ul>
+            <li>Networking</li>
+            <li>Linux</li>
+            <li>Security Basics</li>
+            <li>Ethical Hacking</li>
+        </ul>
+        <button onclick="showCareer('cyber')">Explore Career</button>
+    </div>
+
+    <div class="card">
+        <h3>Web Developer</h3>
+        <p>Create attractive and responsive websites.</p>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+        </ul>
+        <button onclick="showCareer('web')">Explore Career</button>
+    </div>
+
+    <div class="card">
+        <h3>Government Jobs</h3>
+        <p>Explore public-sector and government career paths.</p>
+        <ul>
+            <li>General Knowledge</li>
+            <li>Reasoning</li>
+            <li>Quantitative Aptitude</li>
+            <li>Current Affairs</li>
+        </ul>
+        <button onclick="showCareer('government')">Explore Career</button>
+    </div>
+
+    <div class="card">
+        <h3>Entrepreneur</h3>
+        <p>Start and manage your own business.</p>
+        <ul>
+            <li>Business Skills</li>
+            <li>Communication</li>
+            <li>Marketing</li>
+            <li>Financial Planning</li>
+        </ul>
+        <button onclick="showCareer('business')">Explore Career</button>
+    </div>
+
+</div>
+
+<div id="careerResult" class="result"></div>
+
+<h2 class="section-title">Find Your Career Interest</h2>
+
+<div class="card">
+
+    <p>Select the area you are interested in:</p>
+
+    <select id="interest">
+        <option value="">Choose your interest</option>
+        <option value="coding">Coding and Technology</option>
+        <option value="data">Data and Mathematics</option>
+        <option value="security">Cybersecurity</option>
+        <option value="government">Government Service</option>
+        <option value="business">Business and Entrepreneurship</option>
+    </select>
+
+    <button onclick="recommendCareer()">Get Recommendation</button>
+
+    <div id="recommendation" class="result"></div>
+
+</div>
+
+<footer>
+    <p>EduPilot - Your Studies. Your Goals. Your Future.</p>
+</footer>
+
+</div>
+
+<script>
+
+const careers = {
+
+    software: {
+        name: "Software Developer",
+        skills: "Python, Java, C, Data Structures, SQL and Git.",
+        roadmap: "1. Learn programming basics.<br>2. Practise Data Structures.<br>3. Build projects.<br>4. Learn databases and Git.<br>5. Create a portfolio and apply for internships."
+    },
+
+    data: {
+        name: "Data Scientist",
+        skills: "Python, SQL, Statistics, Pandas and Machine Learning.",
+        roadmap: "1. Learn Python.<br>2. Study mathematics and statistics.<br>3. Learn SQL and Pandas.<br>4. Build data analysis projects.<br>5. Study Machine Learning."
+    },
+
+    cyber: {
+        name: "Cybersecurity Analyst",
+        skills: "Computer Networks, Linux, Security Fundamentals and Python.",
+        roadmap: "1. Learn computer fundamentals.<br>2. Study networking.<br>3. Learn Linux.<br>4. Practise in legal security labs.<br>5. Build security knowledge and projects."
+    },
+
+    web: {
+        name: "Web Developer",
+        skills: "HTML, CSS, JavaScript, React and databases.",
+        roadmap: "1. Learn HTML.<br>2. Learn CSS.<br>3. Practise JavaScript.<br>4. Build responsive websites.<br>5. Learn React and backend development."
+    },
+
+    government: {
+        name: "Government Jobs",
+        skills: "General Knowledge, Reasoning, Mathematics and English.",
+        roadmap: "1. Choose an eligible examination.<br>2. Understand its syllabus.<br>3. Practise aptitude daily.<br>4. Read current affairs.<br>5. Take mock tests and review mistakes."
+    },
+
+    business: {
+        name: "Entrepreneur",
+        skills: "Communication, Marketing, Finance and Management.",
+        roadmap: "1. Identify a problem.<br>2. Research customers.<br>3. Prepare a business plan.<br>4. Test your product or service.<br>5. Improve and grow your business."
+    }
+
+};
+
+function showCareer(type) {
+
+    const career = careers[type];
+
+    const result = document.getElementById("careerResult");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2 style="color:#D6AE52">${career.name}</h2>
+        <h3>Required Skills</h3>
+        <p>${career.skills}</p>
+        <br>
+        <h3>Career Roadmap</h3>
+        <p>${career.roadmap}</p>
+    `;
+
+    result.scrollIntoView({behavior:"smooth"});
+}
+
+function recommendCareer() {
+
+    const interest = document.getElementById("interest").value;
+
+    const recommendation = document.getElementById("recommendation");
+
+    const suggestions = {
+        coding: "Software Developer or Web Developer",
+        data: "Data Scientist or Data Analyst",
+        security: "Cybersecurity Analyst",
+        government: "Government and Public Sector Careers",
+        business: "Entrepreneur or Business Manager"
+    };
+
+    if (interest === "") {
+        recommendation.style.display = "block";
+        recommendation.innerHTML = "Please select an interest first.";
+        return;
+    }
+
+    recommendation.style.display = "block";
+
+    recommendation.innerHTML = `
+        <h3 style="color:#D6AE52">Your Suggested Career Path</h3>
+        <p>${suggestions[interest]}</p>
+        <p>Explore the career cards above to learn more about the required skills and roadmap.</p>
+    `;
+
+    recommendation.scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>

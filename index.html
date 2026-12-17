@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPilot - AI Student Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background-color: #101010;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #D6AE52;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #D6AE52;
+        }
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: #D6AE52;
+        }
+
+        .hero p {
+            color: #BBBBBB;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #D6AE52;
+            color: #101010;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #F0CC75;
+        }
+
+        .section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #D6AE52;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #AAAAAA;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background-color: #202020;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            padding: 30px 22px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #D6AE52;
+        }
+
+        .card .emoji {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #D6AE52;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #BBBBBB;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            color: #D6AE52;
+            text-decoration: none;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .about {
+            background-color: #181818;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: #BBBBBB;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #333;
+            color: #888888;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">EduPilot.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Your Learning,<br>
+            <span>Our Intelligence.</span>
+        </h1>
+
+        <p>Your Studies. Your Goals. Your Future.</p>
+
+        <a href="#features" class="btn">Explore EduPilot</a>
+    </section>
+
+    <section class="section" id="features">
+
+        <h2>Explore Our Features</h2>
+
+        <p class="section-description">
+            Everything you need to make your learning smarter.
+        </p>
+
+        <div class="features">
+
+            <div class="card">
+                <div class="emoji">🤖</div>
+                <h3>AI Study Assistant</h3>
+                <p>Get help understanding difficult subjects and topics.</p>
+                <a href="assistant.html">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📚</div>
+                <h3>Smart Notes</h3>
+                <p>Create and organize your study notes in one place.</p>
+                <a href="notes.html">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📝</div>
+                <h3>Exam Preparation</h3>
+                <p>Prepare for examinations with a smart study plan.</p>
+                <a href="exams.html">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📅</div>
+                <h3>Smart Timetable</h3>
+                <p>Plan your daily study schedule and manage your time.</p>
+                <a href="timetable.html">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📊</div>
+                <h3>Progress Tracker</h3>
+                <p>Monitor your study activities and learning progress.</p>
+                <a href="progress.html">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎯</div>
+                <h3>Career Guidance</h3>
+                <p>Discover career opportunities and future learning paths.</p>
+                <a href="career.html">Explore →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <h2>About EduPilot</h2>
+
+        <p>
+            EduPilot is a student-focused learning platform designed
+            to make education smarter, easier and more organized.
+            Our goal is to help students learn better, prepare for
+            examinations and achieve their future goals.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 EduPilot. Your Studies. Your Goals. Your Future.</p>
+    </footer>
+
+</body>
+</html>

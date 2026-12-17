@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPilot - Progress Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    color: #D6AE52;
+}
+
+a {
+    color: #D6AE52;
+    text-decoration: none;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1d1d1d;
+    border: 1px solid #D6AE52;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.card h3 {
+    color: #D6AE52;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.section {
+    background: #1d1d1d;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #555;
+    border-radius: 7px;
+    background: #292929;
+    color: white;
+}
+
+button {
+    background: #D6AE52;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #f0c96d;
+}
+
+.progress-bg {
+    background: #444;
+    height: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    background: #D6AE52;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.task {
+    background: #292929;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task label {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task input {
+    width: auto;
+    margin-right: 8px;
+}
+
+.delete-btn {
+    background: #b83b3b;
+    color: white;
+    padding: 8px 12px;
+}
+
+#message {
+    color: #D6AE52;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>EduPilot</h1>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<h2>My Progress Tracker</h2>
+
+<div class="summary">
+
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Remaining</h3>
+        <p id="remainingTasks">0</p>
+    </div>
+
+</div>
+
+<div class="section">
+
+    <h2>Overall Progress</h2>
+
+    <h3 id="percentage">0% Completed</h3>
+
+    <div class="progress-bg">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+</div>
+
+<div class="section">
+
+    <h2>Add a New Task</h2>
+
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter your study task"
+    >
+
+    <button onclick="addTask()">Add Task</button>
+
+    <p id="message"></p>
+
+</div>
+
+<div class="section">
+
+    <h2>My Study Tasks</h2>
+
+    <div id="taskList"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("edupilotProgress")) || [];
+
+function saveTasks() {
+    localStorage.setItem("edupilotProgress", JSON.stringify(tasks));
+}
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+    let taskName = input.value.trim();
+
+    if (taskName === "") {
+        document.getElementById("message").innerText =
+            "Please enter a task first.";
+        return;
+    }
+
+    tasks.push({
+        id: Date.now(),
+        name: taskName,
+        completed: false
+    });
+
+    input.value = "";
+
+    document.getElementById("message").innerText =
+        "Task added successfully!";
+
+    saveTasks();
+    displayTasks();
+}
+
+function toggleTask(id) {
+
+    tasks = tasks.map(task => {
+        if (task.id === id) {
+            task.completed = !task.completed;
+        }
+        return task;
+    });
+
+    saveTasks();
+    displayTasks();
+}
+
+function deleteTask(id) {
+
+    tasks = tasks.filter(task => task.id !== id);
+
+    saveTasks();
+    displayTasks();
+}
+
+function displayTasks() {
+
+    let taskList = document.getElementById("taskList");
+
+    taskList.innerHTML = "";
+
+    tasks.forEach(task => {
+
+        let div = document.createElement("div");
+        div.className = "task";
+
+        let label = document.createElement("label");
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+
+        checkbox.addEventListener("change", function() {
+            toggleTask(task.id);
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(task.name));
+
+        let deleteButton = document.createElement("button");
+        deleteButton.innerText = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", function() {
+            deleteTask(task.id);
+        });
+
+        div.appendChild(label);
+        div.appendChild(deleteButton);
+
+        taskList.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+
+    let total = tasks.length;
+
+    let completed = tasks.filter(task => task.completed).length;
+
+    let remaining = total - completed;
+
+    let percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks").innerText = total;
+
+    document.getElementById("completedTasks").innerText = completed;
+
+    document.getElementById("remainingTasks").innerText = remaining;
+
+    document.getElementById("percentage").innerText =
+        percentage + "% Completed";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+}
+
+displayTasks();
+
+</script>
+
+</body>
+</html>

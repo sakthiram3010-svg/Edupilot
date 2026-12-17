@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPilot - Smart Timetable</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #D6AE52;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #D6AE52;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #D6AE52;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .form-box, .schedule-card {
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #101010;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #D6AE52;
+            color: #101010;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #F0CC75;
+        }
+
+        .schedule-card h3 {
+            color: #D6AE52;
+            margin-bottom: 12px;
+        }
+
+        .schedule-card p {
+            color: #ccc;
+            margin: 8px 0;
+        }
+
+        .delete-btn {
+            background: #b84242;
+            color: white;
+            margin-top: 12px;
+        }
+
+        #emptyMessage {
+            color: #aaa;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">EduPilot.</div>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <h1>📅 Smart Timetable</h1>
+
+        <p class="description">
+            Plan your study schedule and manage your time.
+        </p>
+
+        <div class="form-box">
+
+            <h2>Add Study Schedule</h2>
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Enter subject name">
+
+            <input
+                type="date"
+                id="studyDate">
+
+            <label for="startTime">Start Time</label>
+            <input type="time" id="startTime">
+
+            <label for="endTime">End Time</label>
+            <input type="time" id="endTime">
+
+            <button onclick="addSchedule()">Add Schedule</button>
+
+        </div>
+
+        <h2>Your Study Schedule</h2>
+
+        <div id="scheduleList"></div>
+
+        <p id="emptyMessage">
+            No schedules yet. Add your first study schedule!
+        </p>
+
+    </main>
+
+    <script>
+
+        let schedules = JSON.parse(
+            localStorage.getItem("edupilotSchedules")
+        ) || [];
+
+        function saveSchedules() {
+            localStorage.setItem(
+                "edupilotSchedules",
+                JSON.stringify(schedules)
+            );
+        }
+
+        function addSchedule() {
+
+            const subject = document.getElementById("subject").value.trim();
+            const date = document.getElementById("studyDate").value;
+            const start = document.getElementById("startTime").value;
+            const end = document.getElementById("endTime").value;
+
+            if (!subject || !date || !start || !end) {
+                alert("Please fill in all the details.");
+                return;
+            }
+
+            if (end <= start) {
+                alert("End time must be later than start time.");
+                return;
+            }
+
+            schedules.push({
+                subject: subject,
+                date: date,
+                start: start,
+                end: end
+            });
+
+            saveSchedules();
+
+            document.getElementById("subject").value = "";
+            document.getElementById("studyDate").value = "";
+            document.getElementById("startTime").value = "";
+            document.getElementById("endTime").value = "";
+
+            displaySchedules();
+        }
+
+        function displaySchedules() {
+
+            const list = document.getElementById("scheduleList");
+            const empty = document.getElementById("emptyMessage");
+
+            list.innerHTML = "";
+
+            empty.style.display =
+                schedules.length === 0 ? "block" : "none";
+
+            schedules.forEach(function(item, index) {
+
+                const card = document.createElement("div");
+                card.className = "schedule-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = item.subject;
+
+                const date = document.createElement("p");
+                date.textContent = "Date: " + item.date;
+
+                const time = document.createElement("p");
+                time.textContent =
+                    "Time: " + item.start + " - " + item.end;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete Schedule";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+                    deleteSchedule(index);
+                };
+
+                card.appendChild(heading);
+                card.appendChild(date);
+                card.appendChild(time);
+                card.appendChild(deleteButton);
+
+                list.appendChild(card);
+            });
+        }
+
+        function deleteSchedule(index) {
+
+            if (confirm("Delete this study schedule?")) {
+
+                schedules.splice(index, 1);
+
+                saveSchedules();
+                displaySchedules();
+            }
+        }
+
+        displaySchedules();
+
+    </script>
+
+</body>
+</html>
